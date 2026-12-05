@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-05",
-  "currentWave": "W2",
+  "currentWave": "W3",
   "features": {
     "F01": {
       "name": "Fundação",
@@ -16,16 +16,16 @@
       "name": "Eventos do organizador",
       "dir": "docs/features/F02-eventos",
       "wave": "W2",
-      "status": "evaluating",
+      "status": "done",
       "branch": "feature/F02",
       "pr": 2,
-      "latestReport": null
+      "latestReport": "docs/features/F02-eventos/evaluations/2026-12-05T1308-721b33a.md"
     },
     "F03": {
       "name": "Compra, gateway e Meus ingressos",
       "dir": "docs/features/F03-compra-gateway",
       "wave": "W3",
-      "status": "pending",
+      "status": "in_progress",
       "branch": "feature/F03",
       "pr": null,
       "latestReport": null
