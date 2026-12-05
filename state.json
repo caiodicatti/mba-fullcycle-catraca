@@ -7,9 +7,9 @@
       "name": "Fundação",
       "dir": "docs/features/F01-fundacao",
       "wave": "W1",
-      "status": "in_progress",
+      "status": "evaluating",
       "branch": "feature/F01",
-      "pr": null,
+      "pr": 1,
       "latestReport": null
     },
     "F02": {
