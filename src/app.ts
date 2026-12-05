@@ -8,7 +8,7 @@ import { type AppConfig, loadConfig } from './config.js';
 import type { Db } from './db.js';
 import { healthRoutes } from './routes/health.js';
 import { homeRoutes } from './routes/home.js';
-import { organizerRoutes } from './routes/organizer.js';
+import { eventRoutes } from './events/routes.js';
 import { layout } from './views/layout.js';
 
 declare module 'fastify' {
@@ -60,7 +60,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   await app.register(healthRoutes);
   await app.register(authRoutes);
   await app.register(homeRoutes);
-  await app.register(organizerRoutes);
+  await app.register(eventRoutes);
 
   return app;
 }
