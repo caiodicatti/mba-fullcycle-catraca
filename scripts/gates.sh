@@ -29,6 +29,6 @@ echo "==> [gate 3/3] testes (vitest)"
 DATABASE_URL="postgres://catraca:catraca@localhost:${TEST_DB_PORT}/catraca" \
 GATEWAY_DELAY_SCALE=0.01 \
 PARTNER_API_KEY="catraca-partner-key" \
-  npx vitest run
+  npx vitest run --reporter=verbose
 
 echo "==> Gates OK"
