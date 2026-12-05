@@ -6,3 +6,7 @@
 4. `GET /tickets/:id`.
 5. Testes de contrato, ordem de validação e concorrência (30 simultâneas, 5×202/25×409).
 6. `npm run gates` verde. Commits pequenos e push frequente.
+
+## Progresso da implementação
+
+- 2026-12-05: implementação iniciada (branch `feature/F04`, W4 paralela).
