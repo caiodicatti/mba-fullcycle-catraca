@@ -3,8 +3,9 @@ import pg from 'pg';
 export type Db = pg.Pool;
 export type DbClient = pg.PoolClient;
 
+/** Pool of up to 40 connections: a burst of 30 simultaneous purchases (R07) waits on the event lock, each holding one. */
 export function createPool(databaseUrl: string): pg.Pool {
-  return new pg.Pool({ connectionString: databaseUrl, max: 20 });
+  return new pg.Pool({ connectionString: databaseUrl, max: 40 });
 }
 
 /**

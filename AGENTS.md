@@ -11,6 +11,8 @@ Leia isto inteiro antes de agir. Fonte da verdade do produto: `docs/brief.md`. E
 
 Eventos (F02): `src/events/` — `loadOwnedEvent(req, id, { db?, forUpdate? })` + `sendEventNotFound(req, reply)` para toda rota `/organizer/events/:id/*`; página de gestão = `renderManagePage(ctx)` compondo `src/events/sections/*.ts` (F05 `checkin.ts`, F06 `cancel.ts`, F07 `panel.ts` — edite só o seu arquivo); hook de lotação `assertCapacityAllowed` em `src/events/capacity.ts` (F03); formatação em `src/views/format.ts` (`formatBRL`, `toIsoWithOffset`, datas -03:00). Testes: `truncateEvents(db)` em `tests/helpers.ts`.
 
+Ingressos (F03): `src/tickets/` (importe de `src/tickets/index.js`) — `createPurchase(db, { eventId, cardNumber, buyerEmail, userId?, channel })` → `{ ok, ticket } | { ok:false, error:'invalid_card'|'event_not_available'|'sold_out' }` (única forma de comprar; transação + `FOR UPDATE`), `getSeatStats`, `listEventsForSale`/`getEventForSale` (com `availableSeats`), `availableSeatsMap`, `getTicketById`, `findTicketByCode`, `listTicketsByUser`, `TICKET_STATUS_LABEL`; worker `processDueTickets` (só `status='pending'`). Stubs da W4: `src/partner/routes.ts` (F04, prefixo `/api/partner`), `src/checkin/routes.ts` (F05), `src/cancel/routes.ts` (F06), `src/panel/panel.ts` (F07). Testes: `createTestEvent(db, {...})`, `createTestParticipant(db, email)` em `tests/helpers.ts`.
+
 Outros: `npm run lint`, `npm run typecheck`, `npm test` (exige `DATABASE_URL` de um Postgres de teste; o `gates` cuida disso), `npm run build`. Testes reutilizam `tests/helpers.ts` (`setupTestApp()` → `{ app, db, loginAs, signup, close }`).
 
 Endereços padrão: `$WEB = $API = http://localhost:3000` (`APP_PORT`). Chave de parceiro: `catraca-partner-key` (`PARTNER_API_KEY`).

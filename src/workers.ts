@@ -1,6 +1,7 @@
 import type { FastifyBaseLogger } from 'fastify';
 import type { AppConfig } from './config.js';
 import type { Db } from './db.js';
+import { startGatewayWorker } from './tickets/worker.js';
 
 export interface WorkerDeps {
   db: Db;
@@ -12,9 +13,14 @@ export interface WorkerDeps {
 export type StopWorker = () => Promise<void>;
 
 /**
- * Starts the in-process background workers. F01 has none; later features
- * (e.g. the F03 gateway worker) start theirs here and return their stop functions.
+ * Starts the in-process background workers (called from the boot in `server.ts`):
+ * - F03 gateway worker (tick 200 ms), unless `GATEWAY_WORKER_ENABLED=false`.
  */
-export function startWorkers(_deps: WorkerDeps): StopWorker[] {
-  return [];
+export function startWorkers(deps: WorkerDeps): StopWorker[] {
+  const stops: StopWorker[] = [];
+  if (deps.config.gatewayWorkerEnabled) {
+    stops.push(startGatewayWorker(deps.db, { log: deps.log }));
+    deps.log.info('gateway worker started');
+  }
+  return stops;
 }

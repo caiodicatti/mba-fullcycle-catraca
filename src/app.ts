@@ -7,8 +7,11 @@ import type { User } from './auth/types.js';
 import { type AppConfig, loadConfig } from './config.js';
 import type { Db } from './db.js';
 import { healthRoutes } from './routes/health.js';
-import { homeRoutes } from './routes/home.js';
 import { eventRoutes } from './events/routes.js';
+import { storefrontRoutes } from './storefront/routes.js';
+import { partnerRoutes } from './partner/routes.js';
+import { checkinRoutes } from './checkin/routes.js';
+import { cancelRoutes } from './cancel/routes.js';
 import { layout } from './views/layout.js';
 
 declare module 'fastify' {
@@ -59,8 +62,11 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
 
   await app.register(healthRoutes);
   await app.register(authRoutes);
-  await app.register(homeRoutes);
   await app.register(eventRoutes);
+  await app.register(storefrontRoutes); // F03
+  await app.register(partnerRoutes, { prefix: '/api/partner' }); // F04
+  await app.register(checkinRoutes); // F05
+  await app.register(cancelRoutes); // F06
 
   return app;
 }

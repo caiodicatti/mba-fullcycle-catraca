@@ -6,7 +6,7 @@ import type { EventInput } from './validate.js';
 /** Anything with `query` (pool or a transaction client). */
 export type Queryable = Db | DbClient;
 
-interface EventRow {
+export interface EventRow {
   id: string;
   organizer_id: number;
   name: string;
