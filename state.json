@@ -16,9 +16,9 @@
       "name": "Eventos do organizador",
       "dir": "docs/features/F02-eventos",
       "wave": "W2",
-      "status": "in_progress",
+      "status": "evaluating",
       "branch": "feature/F02",
-      "pr": null,
+      "pr": 2,
       "latestReport": null
     },
     "F03": {
