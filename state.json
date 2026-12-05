@@ -1,22 +1,22 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-05",
-  "currentWave": "W1",
+  "currentWave": "W2",
   "features": {
     "F01": {
       "name": "Fundação",
       "dir": "docs/features/F01-fundacao",
       "wave": "W1",
-      "status": "evaluating",
+      "status": "done",
       "branch": "feature/F01",
       "pr": 1,
-      "latestReport": null
+      "latestReport": "docs/features/F01-fundacao/evaluations/2026-12-05T1257-658d345.md"
     },
     "F02": {
       "name": "Eventos do organizador",
       "dir": "docs/features/F02-eventos",
       "wave": "W2",
-      "status": "pending",
+      "status": "in_progress",
       "branch": "feature/F02",
       "pr": null,
       "latestReport": null
