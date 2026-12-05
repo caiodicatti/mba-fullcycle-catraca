@@ -5,3 +5,7 @@
 3. Seção `checkin.ts` na página de gestão + `#checkin-result`.
 4. Testes de integração (vitrine → gateway (scale baixo / `processDueTickets`) → check-in).
 5. `npm run gates` verde; commits e push frequentes.
+
+## Progresso da implementação
+
+- 2026-12-05: implementação iniciada (branch `feature/F05`, PR aberto).
