@@ -10,9 +10,11 @@ fi
 
 echo "==> [gate 1/3] lint (eslint)"
 npm run --silent lint
+echo "lint OK"
 
 echo "==> [gate 2/3] typecheck (tsc --noEmit)"
 npm run --silent typecheck
+echo "typecheck OK"
 
 cleanup() {
   echo "==> Derrubando banco de teste '${TEST_PROJECT}'"
