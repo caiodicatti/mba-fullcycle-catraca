@@ -9,6 +9,8 @@ Leia isto inteiro antes de agir. Fonte da verdade do produto: `docs/brief.md`. E
 | `npm run down` | `docker compose down --remove-orphans` do stack do produto e do stack de teste. Nenhuma porta responde depois. |
 | `npm run gates` | Lint (eslint) + typecheck (`tsc --noEmit`) + testes vitest contra um Postgres de teste efêmero (sobe e derruba sozinho). Precisa passar antes de qualquer PR/merge. |
 
+Outros: `npm run lint`, `npm run typecheck`, `npm test` (exige `DATABASE_URL` de um Postgres de teste; o `gates` cuida disso), `npm run build`. Testes reutilizam `tests/helpers.ts` (`setupTestApp()` → `{ app, db, loginAs, signup, close }`).
+
 Endereços padrão: `$WEB = $API = http://localhost:3000` (`APP_PORT`). Chave de parceiro: `catraca-partner-key` (`PARTNER_API_KEY`).
 Seed: `org.a@catraca.dev`, `org.b@catraca.dev`, `participante@catraca.dev`, senha `catraca123`.
 
