@@ -11,6 +11,8 @@
  */
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { buildApp } from '../src/app.js';
+import { createSession } from '../src/auth/session.js';
+import { newEventId } from '../src/events/repo.js';
 import { loadConfig } from '../src/config.js';
 import { createPool, type Db } from '../src/db.js';
 import { runMigrations } from '../src/migrate.js';
@@ -117,4 +119,41 @@ export async function setupTestApp(opts: { seed?: boolean } = {}): Promise<TestA
 /** Deletes every event (and, via CASCADE, anything referencing events). Keeps users/sessions. */
 export async function truncateEvents(db: Db): Promise<void> {
   await db.query('TRUNCATE events CASCADE');
+}
+
+/**
+ * Inserts an event directly (default: published, capacity 5, R$ 100,00, 30 days ahead) owned
+ * by the seed organizer A (or `organizerEmail`). Returns its id. Faster than going through HTTP.
+ */
+export async function createTestEvent(
+  db: Db,
+  opts: { capacity?: number; priceCents?: number; status?: 'draft' | 'published' | 'cancelled'; name?: string; organizerEmail?: string } = {},
+): Promise<string> {
+  const id = newEventId();
+  const { rowCount } = await db.query(
+    `INSERT INTO events (id, organizer_id, name, starts_at, venue, capacity, price_cents, status, published_at, cancelled_at)
+     SELECT $1, u.id, $2, now() + interval '30 days', 'Bar', $3, $4, $5,
+            CASE WHEN $5 <> 'draft' THEN now() END, CASE WHEN $5 = 'cancelled' THEN now() END
+       FROM users u WHERE u.email = $6`,
+    [
+      id,
+      opts.name ?? `Evento ${id}`,
+      opts.capacity ?? 5,
+      opts.priceCents ?? 10000,
+      opts.status ?? 'published',
+      opts.organizerEmail ?? SEED.orgA,
+    ],
+  );
+  if (rowCount !== 1) throw new Error('createTestEvent: organizer not found (seeded?)');
+  return id;
+}
+
+/** Creates a participant account directly (no scrypt) and returns its id and a session cookie. */
+export async function createTestParticipant(db: Db, email: string): Promise<{ userId: number; cookie: string }> {
+  const { rows } = await db.query<{ id: number }>(
+    `INSERT INTO users (name, email, password_hash, role) VALUES ($1, $1, 'x', 'participant') RETURNING id`,
+    [email],
+  );
+  const sid = await createSession(db, rows[0].id);
+  return { userId: rows[0].id, cookie: `sid=${sid}` };
 }
