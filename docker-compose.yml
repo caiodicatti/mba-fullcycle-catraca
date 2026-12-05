@@ -1,0 +1,42 @@
+# Product stack. Project name: COMPOSE_PROJECT_NAME (default "catraca").
+# The database is NOT published on the host; only the app port (APP_PORT, default 3000).
+name: ${COMPOSE_PROJECT_NAME:-catraca}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-catraca}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-catraca}
+      POSTGRES_DB: ${POSTGRES_DB:-catraca}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  app:
+    build: .
+    environment:
+      PORT: "3000"
+      DATABASE_URL: postgres://${POSTGRES_USER:-catraca}:${POSTGRES_PASSWORD:-catraca}@db:5432/${POSTGRES_DB:-catraca}
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-partner-key}
+      GATEWAY_DELAY_SCALE: ${GATEWAY_DELAY_SCALE:-1}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/health || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  db-data:
