@@ -4,6 +4,8 @@ export interface AppConfig {
   databaseUrl: string;
   partnerApiKey: string;
   gatewayDelayScale: number;
+  /** In-process gateway worker (default true; `GATEWAY_WORKER_ENABLED=false` disables it). */
+  gatewayWorkerEnabled: boolean;
   logLevel: string;
 }
 
@@ -20,6 +22,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     databaseUrl: env.DATABASE_URL ?? 'postgres://catraca:catraca@localhost:5432/catraca',
     partnerApiKey: env.PARTNER_API_KEY || 'catraca-partner-key',
     gatewayDelayScale: numberFromEnv(env.GATEWAY_DELAY_SCALE, 1),
+    gatewayWorkerEnabled: env.GATEWAY_WORKER_ENABLED !== 'false',
     logLevel: env.LOG_LEVEL ?? 'info',
   };
 }
