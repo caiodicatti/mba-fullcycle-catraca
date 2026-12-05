@@ -25,9 +25,9 @@
       "name": "Compra, gateway e Meus ingressos",
       "dir": "docs/features/F03-compra-gateway",
       "wave": "W3",
-      "status": "in_progress",
+      "status": "evaluating",
       "branch": "feature/F03",
-      "pr": null,
+      "pr": 3,
       "latestReport": null
     },
     "F04": {
