@@ -1,0 +1,7 @@
+# F05 — plano
+
+1. `decideCheckin` + testes unitários de precedência.
+2. Rota `POST /organizer/events/:id/checkin` com transação e update condicional.
+3. Seção `checkin.ts` na página de gestão + `#checkin-result`.
+4. Testes de integração (vitrine → gateway (scale baixo / `processDueTickets`) → check-in).
+5. `npm run gates` verde; commits e push frequentes.

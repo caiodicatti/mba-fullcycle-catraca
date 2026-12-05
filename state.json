@@ -1,0 +1,15 @@
+{
+  "project": "catraca",
+  "updatedAt": "2026-12-05",
+  "currentWave": "W1",
+  "features": {
+    "F01": { "name": "Fundação", "dir": "docs/features/F01-fundacao", "wave": "W1", "status": "pending", "branch": "feature/F01", "pr": null, "latestReport": null },
+    "F02": { "name": "Eventos do organizador", "dir": "docs/features/F02-eventos", "wave": "W2", "status": "pending", "branch": "feature/F02", "pr": null, "latestReport": null },
+    "F03": { "name": "Compra, gateway e Meus ingressos", "dir": "docs/features/F03-compra-gateway", "wave": "W3", "status": "pending", "branch": "feature/F03", "pr": null, "latestReport": null },
+    "F04": { "name": "API de parceiros", "dir": "docs/features/F04-api-parceiros", "wave": "W4", "status": "pending", "branch": "feature/F04", "pr": null, "latestReport": null },
+    "F05": { "name": "Check-in", "dir": "docs/features/F05-checkin", "wave": "W4", "status": "pending", "branch": "feature/F05", "pr": null, "latestReport": null },
+    "F06": { "name": "Cancelamento", "dir": "docs/features/F06-cancelamento", "wave": "W4", "status": "pending", "branch": "feature/F06", "pr": null, "latestReport": null },
+    "F07": { "name": "Painel", "dir": "docs/features/F07-painel", "wave": "W4", "status": "pending", "branch": "feature/F07", "pr": null, "latestReport": null },
+    "F08": { "name": "Integração final", "dir": "docs/features/F08-integracao", "wave": "W5", "status": "pending", "branch": "feature/F08", "pr": null, "latestReport": null }
+  }
+}
