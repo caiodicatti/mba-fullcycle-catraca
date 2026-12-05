@@ -9,6 +9,8 @@ Leia isto inteiro antes de agir. Fonte da verdade do produto: `docs/brief.md`. E
 | `npm run down` | `docker compose down --remove-orphans` do stack do produto e do stack de teste. Nenhuma porta responde depois. |
 | `npm run gates` | Lint (eslint) + typecheck (`tsc --noEmit`) + testes vitest contra um Postgres de teste efêmero (sobe e derruba sozinho). Precisa passar antes de qualquer PR/merge. |
 
+Eventos (F02): `src/events/` — `loadOwnedEvent(req, id, { db?, forUpdate? })` + `sendEventNotFound(req, reply)` para toda rota `/organizer/events/:id/*`; página de gestão = `renderManagePage(ctx)` compondo `src/events/sections/*.ts` (F05 `checkin.ts`, F06 `cancel.ts`, F07 `panel.ts` — edite só o seu arquivo); hook de lotação `assertCapacityAllowed` em `src/events/capacity.ts` (F03); formatação em `src/views/format.ts` (`formatBRL`, `toIsoWithOffset`, datas -03:00). Testes: `truncateEvents(db)` em `tests/helpers.ts`.
+
 Outros: `npm run lint`, `npm run typecheck`, `npm test` (exige `DATABASE_URL` de um Postgres de teste; o `gates` cuida disso), `npm run build`. Testes reutilizam `tests/helpers.ts` (`setupTestApp()` → `{ app, db, loginAs, signup, close }`).
 
 Endereços padrão: `$WEB = $API = http://localhost:3000` (`APP_PORT`). Chave de parceiro: `catraca-partner-key` (`PARTNER_API_KEY`).

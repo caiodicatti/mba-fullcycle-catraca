@@ -113,3 +113,8 @@ export async function setupTestApp(opts: { seed?: boolean } = {}): Promise<TestA
     },
   };
 }
+
+/** Deletes every event (and, via CASCADE, anything referencing events). Keeps users/sessions. */
+export async function truncateEvents(db: Db): Promise<void> {
+  await db.query('TRUNCATE events CASCADE');
+}
