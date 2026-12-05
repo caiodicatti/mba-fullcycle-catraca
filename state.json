@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-05",
-  "currentWave": "W3",
+  "currentWave": "W4",
   "features": {
     "F01": {
       "name": "Fundação",
@@ -25,16 +25,16 @@
       "name": "Compra, gateway e Meus ingressos",
       "dir": "docs/features/F03-compra-gateway",
       "wave": "W3",
-      "status": "evaluating",
+      "status": "done",
       "branch": "feature/F03",
       "pr": 3,
-      "latestReport": null
+      "latestReport": "docs/features/F03-compra-gateway/evaluations/2026-12-05T1327-bcdd0d7.md"
     },
     "F04": {
       "name": "API de parceiros",
       "dir": "docs/features/F04-api-parceiros",
       "wave": "W4",
-      "status": "pending",
+      "status": "in_progress",
       "branch": "feature/F04",
       "pr": null,
       "latestReport": null
@@ -43,7 +43,7 @@
       "name": "Check-in",
       "dir": "docs/features/F05-checkin",
       "wave": "W4",
-      "status": "pending",
+      "status": "in_progress",
       "branch": "feature/F05",
       "pr": null,
       "latestReport": null
@@ -52,7 +52,7 @@
       "name": "Cancelamento",
       "dir": "docs/features/F06-cancelamento",
       "wave": "W4",
-      "status": "pending",
+      "status": "in_progress",
       "branch": "feature/F06",
       "pr": null,
       "latestReport": null
@@ -61,7 +61,7 @@
       "name": "Painel",
       "dir": "docs/features/F07-painel",
       "wave": "W4",
-      "status": "pending",
+      "status": "in_progress",
       "branch": "feature/F07",
       "pr": null,
       "latestReport": null
