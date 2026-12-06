@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "currentWave": "W4",
   "features": {
     "F01": {
@@ -34,37 +34,37 @@
       "name": "API de parceiros",
       "dir": "docs/features/F04-api-parceiros",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "evaluating",
       "branch": "feature/F04",
-      "pr": null,
+      "pr": 4,
       "latestReport": null
     },
     "F05": {
       "name": "Check-in",
       "dir": "docs/features/F05-checkin",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feature/F05",
-      "pr": null,
-      "latestReport": null
+      "pr": 5,
+      "latestReport": "docs/features/F05-checkin/evaluations/2026-12-06T0926-5fdb81a.md"
     },
     "F06": {
       "name": "Cancelamento",
       "dir": "docs/features/F06-cancelamento",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feature/F06",
-      "pr": null,
-      "latestReport": null
+      "pr": 6,
+      "latestReport": "docs/features/F06-cancelamento/evaluations/2026-12-06T0925-9d7a6da.md"
     },
     "F07": {
       "name": "Painel",
       "dir": "docs/features/F07-painel",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feature/F07",
-      "pr": null,
-      "latestReport": null
+      "pr": 7,
+      "latestReport": "docs/features/F07-painel/evaluations/2026-12-06T0927-507044d.md"
     },
     "F08": {
       "name": "Integração final",
