@@ -34,7 +34,7 @@
       "name": "API de parceiros",
       "dir": "docs/features/F04-api-parceiros",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "evaluating",
       "branch": "feature/F04",
       "pr": 4,
       "latestReport": null
@@ -52,7 +52,7 @@
       "name": "Cancelamento",
       "dir": "docs/features/F06-cancelamento",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "evaluating",
       "branch": "feature/F06",
       "pr": 6,
       "latestReport": null
@@ -61,7 +61,7 @@
       "name": "Painel",
       "dir": "docs/features/F07-painel",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "evaluating",
       "branch": "feature/F07",
       "pr": 7,
       "latestReport": null
