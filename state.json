@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-06",
-  "currentWave": "W5",
+  "currentWave": "done",
   "features": {
     "F01": {
       "name": "Fundação",
@@ -70,10 +70,10 @@
       "name": "Integração final",
       "dir": "docs/features/F08-integracao",
       "wave": "W5",
-      "status": "evaluating",
+      "status": "done",
       "branch": "feature/F08",
       "pr": 8,
-      "latestReport": null
+      "latestReport": "docs/features/F08-integracao/evaluations/2026-12-06T0949-34ac9e3.md"
     }
   }
 }
