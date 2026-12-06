@@ -70,9 +70,9 @@
       "name": "Integração final",
       "dir": "docs/features/F08-integracao",
       "wave": "W5",
-      "status": "in_progress",
+      "status": "evaluating",
       "branch": "feature/F08",
-      "pr": null,
+      "pr": 8,
       "latestReport": null
     }
   }
