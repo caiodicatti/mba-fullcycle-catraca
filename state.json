@@ -43,10 +43,10 @@
       "name": "Check-in",
       "dir": "docs/features/F05-checkin",
       "wave": "W4",
-      "status": "evaluating",
+      "status": "done",
       "branch": "feature/F05",
       "pr": 5,
-      "latestReport": null
+      "latestReport": "docs/features/F05-checkin/evaluations/2026-12-06T0926-5fdb81a.md"
     },
     "F06": {
       "name": "Cancelamento",
