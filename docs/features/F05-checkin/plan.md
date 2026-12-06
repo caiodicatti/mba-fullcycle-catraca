@@ -9,3 +9,4 @@
 ## Progresso da implementação
 
 - 2026-12-05: implementação iniciada (branch `feature/F05`, PR aberto).
+- 2026-12-06: `decideCheckin` + `performCheckin` (transação, lock evento → ingresso, UPDATE condicional), rota e seção `#checkin-form`/`#checkin-result`; testes `tests/checkin-decide.test.ts` e `tests/checkin.test.ts` (todas as situações, ordem, vitrine e API, isolamento, corrida). `npm run gates` verde. Decisões D50–D52.
