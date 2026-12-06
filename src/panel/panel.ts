@@ -19,7 +19,8 @@ interface PanelRow {
   pending: number;
   checkins: number;
   refunded: number;
-  revenue_cents: number;
+  /** bigint → string from pg (avoids int overflow). */
+  revenue_cents: string | number;
 }
 
 /**
@@ -42,7 +43,7 @@ export async function getPanel(db: Queryable, eventId: string): Promise<Panel> {
             count(t.id) FILTER (WHERE t.status = 'pending')::int AS pending,
             count(t.id) FILTER (WHERE t.status = 'confirmed' AND t.checked_in_at IS NOT NULL)::int AS checkins,
             count(t.id) FILTER (WHERE t.status = 'refunded')::int AS refunded,
-            coalesce(sum(t.price_cents) FILTER (WHERE t.status = 'confirmed'), 0)::bigint::int AS revenue_cents
+            coalesce(sum(t.price_cents) FILTER (WHERE t.status = 'confirmed'), 0)::bigint AS revenue_cents
        FROM events e
        LEFT JOIN tickets t ON t.event_id = e.id
       WHERE e.id = $1
