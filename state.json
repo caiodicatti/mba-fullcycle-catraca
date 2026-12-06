@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-06",
-  "currentWave": "W4",
+  "currentWave": "W5",
   "features": {
     "F01": {
       "name": "Fundação",
@@ -34,10 +34,10 @@
       "name": "API de parceiros",
       "dir": "docs/features/F04-api-parceiros",
       "wave": "W4",
-      "status": "evaluating",
+      "status": "done",
       "branch": "feature/F04",
       "pr": 4,
-      "latestReport": null
+      "latestReport": "docs/features/F04-api-parceiros/evaluations/2026-12-06T0929-27ca986.md"
     },
     "F05": {
       "name": "Check-in",
@@ -70,7 +70,7 @@
       "name": "Integração final",
       "dir": "docs/features/F08-integracao",
       "wave": "W5",
-      "status": "pending",
+      "status": "in_progress",
       "branch": "feature/F08",
       "pr": null,
       "latestReport": null
