@@ -61,10 +61,10 @@
       "name": "Painel",
       "dir": "docs/features/F07-painel",
       "wave": "W4",
-      "status": "evaluating",
+      "status": "done",
       "branch": "feature/F07",
       "pr": 7,
-      "latestReport": null
+      "latestReport": "docs/features/F07-painel/evaluations/2026-12-06T0927-507044d.md"
     },
     "F08": {
       "name": "Integração final",
