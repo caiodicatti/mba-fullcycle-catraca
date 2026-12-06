@@ -21,16 +21,16 @@ describe('simulated gateway (brief: card endings)', () => {
     }
   });
 
-  it('fast answers are 2–4.5 s (fits "confirmed within 5 s" with the 200 ms tick) and slow ones 30–40 s', () => {
-    expect(FAST_DELAY_MS).toEqual({ min: 2000, max: 4500 });
-    expect(SLOW_DELAY_MS).toEqual({ min: 30000, max: 40000 });
+  it('fast answers are 2–4 s and slow ones 31–39 s (inside the brief ranges, with margin)', () => {
+    expect(FAST_DELAY_MS).toEqual({ min: 2000, max: 4000 });
+    expect(SLOW_DELAY_MS).toEqual({ min: 31000, max: 39000 });
   });
 
   it('default scale is 1; GATEWAY_DELAY_SCALE multiplies the delay', () => {
     expect(decideGateway(card('0001'), { rng: () => 0 }).delayMs).toBe(2000);
-    expect(decideGateway(card('0003'), { rng: () => 1 }).delayMs).toBe(40000);
+    expect(decideGateway(card('0003'), { rng: () => 1 }).delayMs).toBe(39000);
     expect(decideGateway(card('0001'), { rng: () => 0, scale: 0.01 }).delayMs).toBe(20);
-    expect(decideGateway(card('0004'), { rng: () => 0, scale: 0.01 }).delayMs).toBe(300);
+    expect(decideGateway(card('0004'), { rng: () => 0, scale: 0.01 }).delayMs).toBe(310);
     expect(decideGateway(card('0001'), { rng: () => 0, scale: 0 }).delayMs).toBe(0);
   });
 
@@ -39,9 +39,9 @@ describe('simulated gateway (brief: card endings)', () => {
       const fast = decideGateway(card('0001')).delayMs;
       const slow = decideGateway(card('0003')).delayMs;
       expect(fast).toBeGreaterThanOrEqual(2000);
-      expect(fast).toBeLessThanOrEqual(4500);
-      expect(slow).toBeGreaterThanOrEqual(30000);
-      expect(slow).toBeLessThanOrEqual(40000);
+      expect(fast).toBeLessThanOrEqual(4000);
+      expect(slow).toBeGreaterThanOrEqual(31000);
+      expect(slow).toBeLessThanOrEqual(39000);
     }
   });
 });

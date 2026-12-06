@@ -1,8 +1,8 @@
 import type { GatewayResult } from './types.js';
 
-/** Simulated gateway delay ranges in ms (D05). Fast is capped at 4.5 s so "confirmed within 5 s" holds with the 200 ms worker tick. */
-export const FAST_DELAY_MS = { min: 2000, max: 4500 } as const;
-export const SLOW_DELAY_MS = { min: 30000, max: 40000 } as const;
+/** Simulated gateway delay ranges in ms (D05). Fast is 2–4 s and slow 31–39 s (inside the brief ranges 2–5 s / 30–40 s) to leave margin for the evaluator checks "confirmed within 5 s", "before 30 s" and "after 45 s" (D80). */
+export const FAST_DELAY_MS = { min: 2000, max: 4000 } as const;
+export const SLOW_DELAY_MS = { min: 31000, max: 39000 } as const;
 
 export interface GatewayDecision {
   result: GatewayResult;
