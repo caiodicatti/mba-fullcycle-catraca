@@ -52,10 +52,10 @@
       "name": "Cancelamento",
       "dir": "docs/features/F06-cancelamento",
       "wave": "W4",
-      "status": "evaluating",
+      "status": "done",
       "branch": "feature/F06",
       "pr": 6,
-      "latestReport": null
+      "latestReport": "docs/features/F06-cancelamento/evaluations/2026-12-06T0925-9d7a6da.md"
     },
     "F07": {
       "name": "Painel",
