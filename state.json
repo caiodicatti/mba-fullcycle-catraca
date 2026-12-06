@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "currentWave": "W4",
   "features": {
     "F01": {
@@ -36,16 +36,16 @@
       "wave": "W4",
       "status": "in_progress",
       "branch": "feature/F04",
-      "pr": null,
+      "pr": 4,
       "latestReport": null
     },
     "F05": {
       "name": "Check-in",
       "dir": "docs/features/F05-checkin",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "evaluating",
       "branch": "feature/F05",
-      "pr": null,
+      "pr": 5,
       "latestReport": null
     },
     "F06": {
@@ -54,7 +54,7 @@
       "wave": "W4",
       "status": "in_progress",
       "branch": "feature/F06",
-      "pr": null,
+      "pr": 6,
       "latestReport": null
     },
     "F07": {
@@ -63,7 +63,7 @@
       "wave": "W4",
       "status": "in_progress",
       "branch": "feature/F07",
-      "pr": null,
+      "pr": 7,
       "latestReport": null
     },
     "F08": {
